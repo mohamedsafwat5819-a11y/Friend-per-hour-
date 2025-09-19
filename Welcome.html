@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مرحبا بك</title>
+
+  <!-- مكتبة ResponsiveVoice -->
+  <script src="https://code.responsivevoice.org/responsivevoice.js?key=D6Pcv6Dj"></script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font: Tajawal -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Tajawal', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 h-screen flex flex-col items-center justify-center">
+
+  <!-- أزرار الصوت -->
+  <div class="mb-4 space-x-2 space-x-reverse">
+    <button onclick="readPage()" class="voice px-3 py-1 rounded bg-[#D8EFF4] text-gray-500 text-sm hover:bg-[#D8EFF4]">🔊 اقرأ</button>
+    <button onclick="stopReading()" class="voice px-3 py-1 rounded bg-[#D8EFF4] text-gray-500 text-sm hover:bg-[#D8EFF4]">⏹ إيقاف</button>
+  </div>
+
+  <div class="flex flex-col md:flex-row w-[90%] h-[90%] bg-white rounded-lg overflow-hidden shadow-lg">
+
+    <!-- النص -->
+    <div class="flex flex-col justify-center text-center bg-[#D8EFF4] p-8 md:w-2/5">
+      <h2 class="text-2xl md:text-3xl font-medium mb-11 bg-gradient-to-r from-[#0D8EFF] to-[#00FF84] bg-clip-text text-transparent">
+        مرحباً بك في منصة صديق لمدة ساعة
+      </h2>
+
+      <div class="ml-14 flex items-center justify-center space-x-8 space-x-reverse mb-6">
+        <button class="hover:shadow-[#00FF84] btn-custom px-6 py-2 rounded-lg font-bold text-white text-lg bg-gradient-to-r from-[#0D8EFF] to-[#00FF84] hover:scale-105 hover:shadow-lg transition transform">
+          إنشاء حساب
+        </button>
+        <span class="text-[#0088F3] text-xl font-bold">أو</span>
+        <button class="hover:shadow-[#00FF84] btn-custom px-6 py-2 rounded-lg font-bold text-white text-lg bg-gradient-to-r from-[#0D8EFF] to-[#00FF84] hover:scale-105 hover:shadow-lg transition transform">
+          تسجيل الدخول
+        </button>
+      </div>
+
+      <div class="mb-6">
+        <button class="hover:shadow-[#00FF84] btn-custom mr-11 px-6 py-2 rounded-lg font-bold text-white text-lg bg-gradient-to-r from-[#0D8EFF] to-[#00FF84] hover:scale-105 hover:shadow-lg transition transform flex items-center justify-center">
+          <img src="images/img1.png" alt="Google Logo" class="w-5 h-5 ml-2"> التسجيل بواسطة حساب جوجل
+        </button>
+      </div>
+<p class="text-gray-500 font-bold text-xl leading-9 mt-4">
+  منصة صديق لمدة ساعة هي مبادرة مجتمعية مبتكرة تهدف إلى مساعدة ودعم ذوي الاحتياجات الخاصة من خلال توفير "صديق" متطوع يقضي معهم ساعة من الوقت، سواء لمساعدتهم في قضاء بعض المهام اليومية، مرافقتهم إلى مكان معين، أو حتى لتقديم الدعم النفسي والاجتماعي عبر الحوار والمشاركة.
+</p>
+
+
+      <p class="text-gray-500 font-bold text-base text-xl leading-9 mt-4">
+        تعتمد المنصة على فكرة الربط بين المتطوعين والأشخاص ذوي الاحتياجات الخاصة بشكل آمن ومنظم.
+      </p>
+    </div>
+
+    <!-- الصورة -->
+    <div class="md:w-3/5 bg-cover bg-center" style="background-image: url('images/img10.jpg');"></div>
+  </div>
+
+  <script>
+    // التنقل بين الصفحات
+    document.querySelectorAll(".btn-custom")[0].addEventListener("click", function(){
+      window.location.href = "SignUp.html";
+    });
+
+    document.querySelectorAll(".btn-custom")[1].addEventListener("click", function(){
+      window.location.href = "SignIn.html";
+    });
+
+    function readPage() {
+      let parts = [];
+      document.querySelectorAll("h1,h2,h3,p,button,a,li,span").forEach(el => {
+        let txt = el.innerText.trim();
+        if (txt) parts.push(txt);
+      });
+
+      let i = 0;
+      function speakNext() {
+        if (i < parts.length) {
+          responsiveVoice.speak(parts[i], "Arabic Female", {
+            onend: speakNext
+          });
+          i++;
+        }
+      }
+      speakNext();
+    }
+
+    function stopReading() {
+      responsiveVoice.cancel();
+    }
+  </script>
+</body>
+</html>
